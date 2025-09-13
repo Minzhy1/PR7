@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сотрудники</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.19.2/dist/css/uikit.min.css" />
+</head>
+<body style="background-color: #eaeaea; min-height: 100vh;"> <!--добавляем цвет фону страницы-->
+    <div class="uk-container">
+        <h1>Сотрудники</h1>
+         <form method="GET" style="margin-bottom: 30px;"> <!--форма поиска по фио-->
+            <input type="text" name="search" placeholder="Поиск по ФИО" value="{{ search_query }}">
+            <button type="submit">Найти</button>
+        </form>
+        <div class="uk-grid uk-child-width-1-3">
+            {% for employee in employees %}
+            <div>
+                <div class="uk-card uk-card-default uk-card-body"> <!--создание карточек с информацией из БД-->
+                    <h3 class="uk-card-title">{{ employee.name }}</h3>
+                    <p><strong>Должность:</strong> {{ employee.position }}</p>
+                    <p><strong>Отдел:</strong> {{ employee.department }}</p>
+                    <p><strong>Дата приема:</strong> {{ employee.hire_date }}</p>
+                    <p><strong>Зарплата:</strong> {{ employee.salary }} ₽</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.19.2/dist/js/uikit.min.js"></script>
+</body>
+</html>

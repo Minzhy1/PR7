@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Расширенный поиск</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.19.2/dist/css/uikit.min.css" />
+</head>
+<body style="background-color: #eaeaea; min-height: 100vh;">
+    <div class="uk-container">
+        <h1>Расширенный поиск сотрудников</h1>
+        <form method="GET" class="uk-form-stacked">  <!-- форма поиска -->
+            <div class="uk-grid">
+                <div class="uk-width-1-2"> <!-- Поиск по имени -->
+                    <label class="uk-form-label">ФИО:</label>
+                    <input type="text" name="name" class="uk-input"
+                           value="{{ form_data.name }}" placeholder="Введите ФИО">
+                </div>
+
+              <div class="uk-width-1-2"> <!-- Поиск по отделу -->
+                    <label class="uk-form-label">Отдел:</label>
+                    <input type="text" name="department" class="uk-input"
+                           value="{{ form_data.department }}" placeholder="Введите отдел">
+                </div>
+
+                <div class="uk-width-1-2"> <!-- Диапазон зарплат -->
+                    <label class="uk-form-label">Зарплата от:</label>
+                    <input type="number" name="min_salary" class="uk-input"
+                           value="{{ form_data.min_salary }}" placeholder="Минимальная">
+                </div>
+
+                <div class="uk-width-1-2">
+                    <label class="uk-form-label">Зарплата до:</label>
+                    <input type="number" name="max_salary" class="uk-input"
+                           value="{{ form_data.max_salary }}" placeholder="Максимальная">
+                </div>
+            </div>
+
+            <div class="uk-margin"> <!-- создание кнопок -->
+                <button type="submit" class="uk-button uk-button-primary">Найти</button>
+                <a href="?" class="uk-button uk-button-default">Сбросить</a>
+            </div>
+        </form>
+
+
+        <div class="uk-grid uk-child-width-1-3@m">
+            {% for employee in employees %}
+            <div>
+                <div class="uk-card uk-card-default uk-card-body"> <!--создание карточек с информацией из БД-->
+                    <h3 class="uk-card-title">{{ employee.name }}</h3>
+                    <p><strong>Должность:</strong> {{ employee.position }}</p>
+                    <p><strong>Отдел:</strong> {{ employee.department }}</p>
+                    <p><strong>Дата приема:</strong> {{ employee.hire_date }}</p>
+                    <p><strong>Зарплата:</strong> {{ employee.salary }} ₽</p>
+                </div>
+            </div>
+            {% empty %}
+                <div>
+                    <p>Сотрудники не найдены</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
